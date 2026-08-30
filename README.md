@@ -23,6 +23,8 @@ Open <http://localhost:3000>.
 
 Health check: <http://localhost:3000/health>
 
+Kafka UI: <http://localhost:8080>
+
 Stop the local environment without deleting workshop data:
 
 ```bash

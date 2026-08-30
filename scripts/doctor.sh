@@ -33,8 +33,17 @@ if [ -n "$port_owner" ] && [ "$port_owner" != "build-at-scale-chat-frontend-1" ]
   exit 1
 fi
 
+kafka_ui_port="${KAFKA_UI_PORT:-8080}"
+kafka_ui_owner="$(docker ps --filter "publish=${kafka_ui_port}" --format '{{.Names}}' | head -n 1)"
+if [ -n "$kafka_ui_owner" ] && [ "$kafka_ui_owner" != "build-at-scale-chat-kafka-ui-1" ]; then
+  echo "ERROR: port ${kafka_ui_port} is already used by Docker container '$kafka_ui_owner'."
+  echo "Stop that container or set KAFKA_UI_PORT before starting this workshop environment."
+  exit 1
+fi
+
 echo "OK: Docker daemon is running."
 echo "OK: Docker Compose is available."
 echo "OK: port 3000 is the workshop frontend URL."
+echo "OK: port ${kafka_ui_port} is the Kafka UI URL."
 echo "OK: workshop access password is configured (value not displayed)."
 echo "Preflight passed."

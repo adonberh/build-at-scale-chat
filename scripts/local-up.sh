@@ -10,16 +10,18 @@ if [ -z "${WORKSHOP_PASSWORD:-}" ] && { [ ! -f .env ] || ! grep -Eq '^WORKSHOP_P
   exit 1
 fi
 
-echo "Starting PostgreSQL, Kafka, chat-service, and frontend..."
+echo "Starting PostgreSQL, Kafka, Kafka UI, chat-service, and frontend..."
 chat_replicas="${CHAT_REPLICAS:-2}"
 docker compose up --build --force-recreate --scale "chat-service=${chat_replicas}" -d
 
 echo "Waiting for the complete application to become healthy..."
 frontend_port="${FRONTEND_PORT:-3000}"
+kafka_ui_port="${KAFKA_UI_PORT:-8080}"
 for attempt in $(seq 1 60); do
   if curl --fail --silent "http://localhost:${frontend_port}/health" >/dev/null 2>&1; then
     echo "Ready: http://localhost:${frontend_port}"
     echo "Health: http://localhost:${frontend_port}/health"
+    echo "Kafka UI: http://localhost:${kafka_ui_port}"
     exit 0
   fi
   sleep 2
