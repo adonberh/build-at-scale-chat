@@ -1,0 +1,15 @@
+{
+  "name": "build-at-scale-chat",
+  "private": true,
+  "workspaces": ["frontend", "chat-service"],
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend -c blue,magenta \"npm run dev -w chat-service\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w chat-service && npm run build -w frontend",
+    "test": "npm run test -w chat-service",
+    "migrate": "npm run migrate -w chat-service"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
+

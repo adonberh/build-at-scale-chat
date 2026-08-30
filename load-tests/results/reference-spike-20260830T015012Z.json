@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-30T01:51:00.959Z",
+  "team": "reference",
+  "scenario": "spike",
+  "target": "http://frontend",
+  "workload": {
+    "transport": "http",
+    "concurrentWebSocketConnections": 0,
+    "connectionCreationRatePerSecond": 0,
+    "messagesPerSecond": "ramped; see stages",
+    "duration": "45s",
+    "stages": [
+      {
+        "target": 5,
+        "duration": "10s"
+      },
+      {
+        "target": 3000,
+        "duration": "10s"
+      },
+      {
+        "target": 3000,
+        "duration": "15s"
+      },
+      {
+        "target": 5,
+        "duration": "10s"
+      }
+    ]
+  },
+  "results": {
+    "successfulConnections": 0,
+    "failedConnections": 0,
+    "messagesSent": 62197,
+    "successfulRequests": 62107,
+    "requestsPerSecond": 1317.31,
+    "messagesPerSecond": 1317.31,
+    "p50Ms": 333.31,
+    "p95Ms": 885.92,
+    "p99Ms": 10149.59,
+    "errorRate": 0.14
+  }
+}

@@ -1,0 +1,10 @@
+.git
+node_modules
+**/node_modules
+**/dist
+coverage
+.env
+guide-notes
+load-tests
+k8s
+kafka
